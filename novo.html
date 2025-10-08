@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgendInk</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo">🖋️</span>
+        <h1>AgendInk</h1>
+      </div>
+      <nav class="tabs" aria-label="Navegação">
+        <a href="#agenda" class="tab">Agenda</a>
+        <a href="#agendamentos" class="tab">Agendamentos</a>
+        <a href="#cadastros" class="tab">Cadastros de Clientes</a>
+        <a href="#financeiro" class="tab">Financeiro</a>
+        <a href="#relatorio" class="tab">Relatório Mensal</a>
+      </nav>
+    </header>
+
+    <main id="app" class="app-main" tabindex="-1"></main>
+
+    <!-- Modal de mensagem -->
+    <div id="msg-modal" class="modal-backdrop" style="display:none;">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="msg-title">
+        <div class="modal-header">
+          <h3 id="msg-title">Mensagem para cliente</h3>
+          <button id="msg-close" class="link-btn" aria-label="Fechar">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="grid cols-2">
+            <div>
+              <label>Cliente</label>
+              <input id="msg-name" readonly />
+            </div>
+            <div>
+              <label>Contato</label>
+              <input id="msg-contact" readonly />
+            </div>
+          </div>
+          <div class="grid cols-2">
+            <div>
+              <label>Serviço</label>
+              <input id="msg-service" readonly />
+            </div>
+            <div>
+              <label>Data e Hora</label>
+              <input id="msg-datetime" readonly />
+            </div>
+          </div>
+          <div class="form-row full">
+            <label>Mensagem</label>
+            <textarea id="msg-text"></textarea>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="msg-copy" class="outline">Copiar</button>
+          <button id="msg-send-wa" class="primary">WhatsApp</button>
+          <button id="msg-send-ig" class="primary">Abrir Perfil Instagram</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de edição de agendamento -->
+    <div id="edit-modal" class="modal-backdrop" style="display:none;">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+        <div class="modal-header">
+          <h3 id="edit-title">Editar agendamento</h3>
+          <button id="edit-close" class="link-btn" aria-label="Fechar">✕</button>
+        </div>
+        <div class="modal-body">
+          <form id="edit-form" class="grid cols-2">
+            <input type="hidden" name="id" />
+            <div>
+              <label>Nome</label>
+              <input name="name" required />
+            </div>
+            <div>
+              <label>Contato</label>
+              <div class="form-row full">
+                <input name="contactWhatsapp" placeholder="WhatsApp (número)" />
+                <input name="contactInstagram" placeholder="Instagram (@usuario)" />
+              </div>
+            </div>
+            <div>
+              <label>Serviço</label>
+              <select name="service">
+                <option value="tattoo">Tattoo</option>
+                <option value="piercing">Piercing</option>
+              </select>
+            </div>
+            <div>
+              <label>Valor do Serviço</label>
+              <input name="value" type="number" step="0.01" />
+            </div>
+            <div>
+              <label>Data</label>
+              <input name="date" type="date" />
+            </div>
+            <div>
+              <label>Horário</label>
+              <select name="time"></select>
+            </div>
+            <div>
+              <label>Etiqueta</label>
+              <select name="tag">
+                <option value="">—</option>
+                <option value="agendado">Agendado</option>
+                <option value="pago">Pago</option>
+                <option value="cancelado">Cancelado</option>
+                <option value="desistencia">Desistencia</option>
+              </select>
+            </div>
+          </form>
+        </div>
+        <div class="modal-actions">
+          <button id="edit-delete" class="outline">Apagar</button>
+          <button id="edit-save" class="primary">Salvar</button>
+          <button id="edit-cancel" class="outline">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <small>© <span id="year"></span> AgendInk</small>
+    </footer>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>
